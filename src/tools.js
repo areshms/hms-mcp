@@ -427,5 +427,67 @@ export const TOOLS = [
     "params": {},
     "required": [],
     "pathparams": []
-  }
-];
+  },
+  {
+    "name": "sf_ev_charging",
+    "origin": "https://storefront-data-hms.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/v1/ev/charging",
+    "description": "EV charging stations along a corridor filtered for compatible connectors: charging station name, brand, type, lat/lng, connector types (CCS/CHAdeMO/Tesla), power kW, OSM ID. Price $0.05. corridor_dist_km is the great-circle cross-track distance (km) to the Columbus->Indianapolis I-70 reference line; max_km filters on it. For dispatch and route-planner agents serving EV fleets and mobility planners.",
+    "price": 0.05,
+    "price_qualifier": null,
+    "params": {
+      "from": {
+        "type": "string",
+        "description": "Origin city/state, e.g. \"Columbus, OH\""
+      },
+      "to": {
+        "type": "string",
+        "description": "Destination city/state, e.g. \"Indianapolis, IN\""
+      },
+      "max_km": {
+        "type": "number",
+        "description": "Maximum corridor kilometers (e.g. 200)"
+      }
+    },
+    "required": [],
+    "pathparams": []
+  },
+  {
+    "name": "sf_rest_areas",
+    "origin": "https://storefront-data-hms.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/v1/road/rest-areas",
+    "description": "Interstate rest areas, Welcome centers, and service plazas along a corridor filtered for trailer compatibility: facility name, brand, type, lat/lng, trailer_friendly flag, amenities, OSM ID. Price $0.02. corridor_dist_km reports great-circle cross-track distance to the I-70 reference line. For trucking dispatch and route-planner agents.",
+    "price": 0.02,
+    "price_qualifier": null,
+    "params": {
+      "from": {
+        "type": "string",
+        "description": "Origin city/state, e.g. \"Columbus, OH\""
+      },
+      "to": {
+        "type": "string",
+        "description": "Destination city/state, e.g. \"Indianapolis, IN\""
+      }
+    },
+    "required": [],
+    "pathparams": []
+  },
+  {
+    "name": "sf_park_campgrounds",
+    "origin": "https://storefront-data-hms.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/v1/parks/campgrounds",
+    "description": "State park campgrounds and caravan sites filtered for one named state: campground name, brand, type (camp_site/caravan_site), lat/lng, state, site count, amenities, OSM ID. Price $0.03. Harvest predicate: tourism=camp_site|caravan_site in the named state, park-managed subset (name/operator references state park/forest). For travel planners and RV agents.",
+    "price": 0.03,
+    "price_qualifier": null,
+    "params": {
+      "state": {
+        "type": "string",
+        "description": "Two-letter state code, e.g. \"OH\""
+      }
+    },
+    "required": [],
+    "pathparams": []
+  },];
