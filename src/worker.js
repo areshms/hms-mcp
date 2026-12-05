@@ -13,7 +13,7 @@
 import { ORIGINS, TOOLS } from "./tools.js";
 
 const MCP_VERSION = "2025-06-18";
-const SERVER_INFO = { name: "hms-mcp", title: "HMS x402 Data Origins MCP", version: "1.0.0" };
+const SERVER_INFO = { name: "hms-mcp", title: "HMS x402 Data Origins MCP", version: "1.1.0" };
 const MAX_BODY = 25000; // chars of upstream body returned to the agent
 
 const json = (obj, status = 200, extra = {}) =>
@@ -98,7 +98,9 @@ async function callTool(name, args, env) {
   const bound =
     env &&
     ((t.origin.includes("re-data-refinery") && env.RE_DATA_REFINERY) ||
-      (t.origin.includes("storefront-data-hms") && env.STOREFRONT_DATA_HMS));
+      (t.origin.includes("storefront-data-hms") && env.STOREFRONT_DATA_HMS) ||
+      (t.origin.includes("hms-trending") && env.HMS_TRENDING) ||
+      (t.origin.includes("hms-data-catalog") && env.DC_DATA_CATALOG));
   let resp;
   try {
     if (bound) {
