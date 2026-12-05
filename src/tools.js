@@ -12,6 +12,12 @@ export const ORIGINS = [
     "name": "HMS Storefront Data",
     "base": "https://storefront-data-hms.ares-hms.workers.dev",
     "openapi": "/openapi.json"
+  },
+  {
+    "id": "dc",
+    "name": "HMS Data Catalog",
+    "base": "https://hms-data-catalog.ares-hms.workers.dev",
+    "openapi": "/openapi.json"
   }
 ];
 
@@ -490,4 +496,85 @@ export const TOOLS = [
     },
     "required": [],
     "pathparams": []
-  },];
+  },
+  {
+    "name": "dc_sam_fsd",
+    "origin": "https://hms-data-catalog.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/v1/catalog/sam-fsd",
+    "description": "HMS Data Catalog — SAM.gov FSD (Contract Opportunities) feed: federal bid opportunities and award notices across construction, trades and services NAICS. Each row includes opportunity ID, title, agency, office, NAICS, posted date, response deadline, estimated value. 616 records. Price $0.03.",
+    "price": 0.03,
+    "price_qualifier": null,
+    "params": {},
+    "required": [],
+    "pathparams": []
+  },
+  {
+    "name": "dc_permits",
+    "origin": "https://hms-data-catalog.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/v1/catalog/permits",
+    "description": "HMS Data Catalog — Building permit feed from Columbus and Cleveland open-data portals: MEP, structural, solar, demolition permits. Supports city=|state=|limit= filters. 2372 records. Price $0.05.",
+    "price": 0.05,
+    "price_qualifier": null,
+    "params": {
+      "city": { "type": "string", "description": "City filter: Columbus or Cleveland" },
+      "state": { "type": "string", "description": "State filter: OH" },
+      "limit": { "type": "integer", "description": "Max rows returned" }
+    },
+    "required": [],
+    "pathparams": []
+  },
+  {
+    "name": "dc_edgar",
+    "origin": "https://hms-data-catalog.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/v1/catalog/edgar",
+    "description": "HMS Data Catalog — SEC EDGAR significant filings (8-K, Form 4) for top-market-cap issuers: ticker, CIK, form type, filing date, filer name. 5 records. Price $0.05.",
+    "price": 0.05,
+    "price_qualifier": null,
+    "params": {},
+    "required": [],
+    "pathparams": []
+  },
+  {
+    "name": "dc_usaspending",
+    "origin": "https://hms-data-catalog.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/v1/catalog/usaspending",
+    "description": "HMS Data Catalog — USAspending.gov federal contract awards filtered to construction/trades NAICS (238xxx): award ID, recipient, agency, NAICS, amount. 33 records. Price $0.05.",
+    "price": 0.05,
+    "price_qualifier": null,
+    "params": {},
+    "required": [],
+    "pathparams": []
+  },
+  {
+    "name": "dc_usaspending_custom",
+    "origin": "https://hms-data-catalog.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/v1/catalog/usaspending/custom",
+    "description": "HMS Data Catalog — Custom NAICS-prefix slice of USAspending awards. naics= parameter filters the bundled dataset. Price $0.25.",
+    "price": 0.25,
+    "price_qualifier": null,
+    "params": {
+      "naics": { "type": "string", "description": "NAICS prefix filter, e.g. 238220 for plumbing/HVAC" }
+    },
+    "required": ["naics"],
+    "pathparams": []
+  },
+  {
+    "name": "dc_recalls",
+    "origin": "https://hms-data-catalog.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/v1/catalog/recalls",
+    "description": "HMS Data Catalog — Combined FDA and NHTSA recall feed: drug enforcement, food enforcement, vehicle recalls. Supports source=drug|food|nhtsa filter. 721 records. Price $0.03.",
+    "price": 0.03,
+    "price_qualifier": null,
+    "params": {
+      "source": { "type": "string", "description": "Source filter: drug, food, or nhtsa" }
+    },
+    "required": [],
+    "pathparams": []
+  },
+];
