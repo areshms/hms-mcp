@@ -19,29 +19,61 @@ Remote MCP server (Streamable HTTP) that exposes **both HMS x402 data origins** 
 { "mcpServers": { "hms-mcp": { "url": "https://hms-mcp.ares-hms.workers.dev/mcp" } } }
 ```
 
-## Tools (19 + meta)
+## Tools (38 = 37 route tools + 1 meta)
+
+| Tool | Origin | Price (per call) |
+|---|---|---|
+| `refinery_auctions` | RE | $0.05 |
+| `refinery_cash_buyers` | RE | $0.5 (dynamic) |
+| `refinery_coverage` | RE | $0 |
+| `refinery_credits` | RE | $0 |
+| `refinery_foreclosures` | RE | $0.05 |
+| `refinery_health` | RE | $0 |
+| `refinery_preforeclosures` | RE | $0.05 |
+| `refinery_properties` | RE | $0.03 |
+| `refinery_properties_zpid` | RE | $0.03 |
+| `refinery_properties_zpid_price_history` | RE | $0.02 |
+| `refinery_properties_zpid_schools` | RE | $0.02 |
+| `refinery_properties_zpid_tax_history` | RE | $0.02 |
+| `refinery_search` | RE | $0.05 |
+| `refinery_tax_sales` | RE | $0.05 |
+| `refinery_v1_coverage` | RE | $0 |
+| `sf_ev_charging` | SF | $0.05 |
+| `sf_gta6_outliers` | SF | $0 |
+| `sf_health` | SF | $0 |
+| `sf_park_campgrounds` | SF | $0.03 |
+| `sf_person_enrich` | SF | $0.15 |
+| `sf_rest_areas` | SF | $0.02 |
+| `sf_sentiment` | SF | $1 |
+| `sf_summarize` | SF | $1 |
+| `sf_text_rewrite` | SF | $1 |
+| `sf_v1_coverage` | SF | $0 |
+| `sf_v1_rental_rates` | SF | $0.03 |
+| `sf_v1_truck_fuel_prices` | SF | $0.02 |
+| `sf_v1_truck_sleep_stops` | SF | $0.05 |
+| `sf_web_search` | SF | $0.02 |
+| `trending_v1_trending` | TR | $0.03 |
+| `trending_v1_trending_batch` | TR | $0.5 |
+| `dc_edgar` | DC | $0.05 |
+| `dc_permits` | DC | $0.05 |
+| `dc_recalls` | DC | $0.03 |
+| `dc_sam_fsd` | DC | $0.03 |
+| `dc_usaspending` | DC | $0.05 |
+| `dc_usaspending_custom` | DC | $0.25 |
+| `hms_get_origins` | META | $0 |
+| RE Data Refinery | https://re-data-refinery.ares-hms.workers.dev | [/openapi.json](https://re-data-refinery.ares-hms.workers.dev/openapi.json) |
+| HMS Storefront Data | https://storefront-data-hms.ares-hms.workers.dev | [/openapi.json](https://storefront-data-hms.ares-hms.workers.dev/openapi.json) |
+
+## Connect (ready-to-copy configs)
+
+```json
+{ "mcpServers": { "hms-mcp": { "url": "https://hms-mcp.ares-hms.workers.dev/mcp" } } }
+```
+
+## Tools (38 = 37 route tools + 1 meta)
 
 | Tool | Maps to | Price (per call) |
 |---|---|---|
-| `refinery_search` | GET /search | $0.05 |
-| `refinery_properties` | GET /properties (city filter) | $0.03 |
-| `refinery_properties_zpid` | GET /properties/{zpid} | $0.03 |
-| `refinery_properties_zpid_price_history` | GET /properties/{zpid}/price-history | $0.02 |
-| `refinery_properties_zpid_tax_history` | GET /properties/{zpid}/tax-history | $0.02 |
-| `refinery_properties_zpid_schools` | GET /properties/{zpid}/schools | $0.02 |
-| `refinery_foreclosures` | GET /foreclosures | $0.05 |
-| `refinery_tax_sales` | GET /tax-sales | $0.05 |
-| `refinery_auctions` | GET /auctions | $0.05 |
-| `refinery_preforeclosures` | GET /preforeclosures?county= (19 Ohio counties) | $0.05 |
-| `refinery_cash_buyers` | GET /cash-buyers | $0.50–$2.50 |
-| `refinery_health` | GET /health | Free |
-| `refinery_coverage` / `refinery_v1_coverage` | GET /coverage (real record counts) | Free |
-| `refinery_credits` | GET /credits | Free |
-| `sf_v1_rental_rates` | GET /v1/rental/rates?city= | $0.03 (live) |
-| `sf_v1_truck_sleep_stops` | GET /v1/truck/sleep-stops | Free (until data) |
-| `sf_health` | GET /health | Free |
-| `sf_v1_coverage` | GET /v1/coverage (honesty gate) | Free |
-| `hms_get_origins` | meta: origins + payment flow | Free |
 
 ## How paid tools work (tokenless)
 

@@ -1,5 +1,4 @@
+node_modules/
 .wrangler/
-mcp-so-listing.md
-final-report.json
-.DS_Store
+.env*
 node_modules/

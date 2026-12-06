@@ -577,4 +577,151 @@ export const TOOLS = [
     "required": [],
     "pathparams": []
   },
+  {
+    "name": "sf_gta6_outliers",
+    "origin": "https://storefront-data-hms.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/gta6-outliers",
+    "description": "HMS Storefront Data -- GTA6 money content outlier scan — scored YouTube outliers ranked by viral potential (title, source URL, views, channel, duration, score, suggested angle). Refreshed daily via outlier_scan.py using FREE routes (yt-dlp JSON, nitter.net RSS, YouTube RSS). For content-scout Price $None-None.",
+    "price": 0,
+    "price_qualifier": null,
+    "params": {},
+    "required": [],
+    "pathparams": []
+  },
+  {
+    "name": "sf_text_rewrite",
+    "origin": "https://storefront-data-hms.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/text-rewrite",
+    "description": "HMS AI text utilities — rewrite/paraphrase input text via OpenRouter (cost ~$0.001–0.005 upstream). Accepts text up to 4K chars, returns rewritten version preserving meaning and tone. For content agents, SEO writers, and email-draft tools needing fast, cheap text transformation without per-seat Price $1.",
+    "price": 1,
+    "price_qualifier": null,
+    "params": {
+          "text": {
+                "type": "string",
+                "description": "Text to rewrite (max 4K chars)"
+          },
+          "mode": {
+                "type": "string",
+                "description": "Tone preset (default professional)"
+          }
+    },
+    "required": [],
+    "pathparams": []
+  },
+  {
+    "name": "sf_sentiment",
+    "origin": "https://storefront-data-hms.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/sentiment",
+    "description": "HMS AI text utilities — sentiment analysis of input text via OpenRouter (cost ~$0.001–0.005 upstream). Accepts text up to 4K chars, returns label (positive/negative/neutral) and confidence score. For review-monitoring agents, brand-trackers, and customer-feedback pipelines. Includes free Price $1.",
+    "price": 1,
+    "price_qualifier": null,
+    "params": {
+          "text": {
+                "type": "string",
+                "description": "Text for sentiment analysis (max 4K chars)"
+          }
+    },
+    "required": [],
+    "pathparams": []
+  },
+  {
+    "name": "sf_summarize",
+    "origin": "https://storefront-data-hms.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/summarize",
+    "description": "HMS AI text utilities — text summarization via OpenRouter (cost ~$0.001–0.005 upstream). Accepts text up to 8K chars, returns 3–5 sentence summary preserving key facts. For research agents, news-curation tools, and document-digest workflows. Includes free /preview sibling (3 uses/IP/day). Price $1.",
+    "price": 1,
+    "price_qualifier": null,
+    "params": {
+          "text": {
+                "type": "string",
+                "description": "Text to summarize (max 8K chars)"
+          }
+    },
+    "required": [],
+    "pathparams": []
+  },
+  {
+    "name": "sf_person_enrich",
+    "origin": "https://storefront-data-hms.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/person-enrich",
+    "description": "HMS person enrichment — look up an email via BatchData v3 reverse skip trace (cost-plus: upstream ≈$0.08/call; pass-through at $0.15). Returns matched persons with names, phones, emails, addresses and linked property where available. For lead-gen agents, CRM enrichment, and sales-prospecting Price $0.15.",
+    "price": 0.15,
+    "price_qualifier": null,
+    "params": {
+          "email": {
+                "type": "string",
+                "description": "Email address to enrich"
+          }
+    },
+    "required": [],
+    "pathparams": []
+  },
+  {
+    "name": "sf_web_search",
+    "origin": "https://storefront-data-hms.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/web-search",
+    "description": "HMS web search — scrape search results via Apify/Firecrawl. Accepts a query string, returns title/URL/snippet/description per result. For research agents, content-curation tools, and fact-checking workflows. Includes free /preview sibling (3 uses/IP/day). Price $0.02.",
+    "price": 0.02,
+    "price_qualifier": null,
+    "params": {
+          "q": {
+                "type": "string",
+                "description": "Search query string"
+          }
+    },
+    "required": [],
+    "pathparams": []
+  },
+  {
+    "name": "trending_v1_trending",
+    "origin": "https://hms-trending.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/v1/trending",
+    "description": "HMS Trending Products -- CJ Dropshipping /ad-trends (CJ Intelligence) viral ad creatives: name, category, platform (TikTok/Facebook), ad_age_days, views, likes, comp_price, cj_pid, sku, listed_num, harvested_at. Freshness-dated daily harvest served from KV; filters: category, platform, Price $0.03.",
+    "price": 0.03,
+    "price_qualifier": null,
+    "params": {
+          "category": {
+                "type": "string",
+                "description": "Category fragment, e.g. Home, Women, Electronics"
+          },
+          "platform": {
+                "type": "string",
+                "description": "Platform fragment, e.g. TikTok"
+          },
+          "min_views": {
+                "type": "integer",
+                "description": "Minimum ad view count"
+          },
+          "limit": {
+                "type": "integer",
+                "description": "Rows to return (default 25, max 50)"
+          }
+    },
+    "required": [],
+    "pathparams": []
+  },
+  {
+    "name": "trending_v1_trending_batch",
+    "origin": "https://hms-trending.ares-hms.workers.dev",
+    "method": "GET",
+    "path": "/v1/trending/batch",
+    "description": "HMS Trending Products FULL export -- every harvested CJ /ad-trends record in one call (all rows, limit max 1000). Same schema as /v1/trending with no filters required. For batch buyers building catalogs or research corpora. Price $0.5.",
+    "price": 0.5,
+    "price_qualifier": null,
+    "params": {
+          "limit": {
+                "type": "integer",
+                "description": "Row cap (default all, max 1000)"
+          }
+    },
+    "required": [],
+    "pathparams": []
+  }
 ];
