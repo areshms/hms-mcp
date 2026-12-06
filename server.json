@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.areshms/hms-mcp",
   "title": "HMS x402 Data Origins (RE + Storefront + Trending + Catalog)",
-  "description": "Remote MCP over four HMS x402 origins: scored Ohio RE data + car-rental/truck/EV/search/AI-text rails + CJ trending products + federal/state data catalog (SAM, permits, EDGAR, USAspending, recalls). Tokenless x402 USDC.",
+  "description": "HMS x402 origins: Ohio RE, truck/rental/EV/search rails, trending, fed/state catalog.",
   "repository": {
     "url": "https://github.com/areshms/hms-mcp",
     "source": "github"
