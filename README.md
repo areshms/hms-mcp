@@ -1,6 +1,6 @@
 # hms-mcp — HMS x402 Data Origins MCP Server
 
-Remote MCP server (Streamable HTTP) that exposes **both HMS x402 data origins** as MCP tools for AI agents. **Tokenless**: no API keys, no wallets. Free tools answer directly; paid tools surface the origin's **x402 v2 Payment Required** challenge (USDC on Base) so an x402-capable agent can settle and re-call.
+Remote MCP server (Streamable HTTP) that exposes **all four HMS x402 data origins** as MCP tools for AI agents. **Tokenless**: no API keys, no wallets. Free tools answer directly; paid tools surface the origin's **x402 v2 Payment Required** challenge (USDC on Base) so an x402-capable agent can settle and re-call.
 
 - **Endpoint:** `https://hms-mcp.ares-hms.workers.dev/mcp`
 - **Transport:** Streamable HTTP (POST, JSON-RPC 2.0). No SSE required.
@@ -39,7 +39,7 @@ Remote MCP server (Streamable HTTP) that exposes **both HMS x402 data origins** 
 | `refinery_tax_sales` | RE | $0.05 |
 | `refinery_v1_coverage` | RE | $0 |
 | `sf_ev_charging` | SF | $0.05 |
-| `sf_gta6_outliers` | SF | $0 |
+| `sf_gta6_outliers` | SF | $0.03 |
 | `sf_health` | SF | $0 |
 | `sf_park_campgrounds` | SF | $0.03 |
 | `sf_person_enrich` | SF | $0.15 |
@@ -64,10 +64,7 @@ Remote MCP server (Streamable HTTP) that exposes **both HMS x402 data origins** 
 | RE Data Refinery | https://re-data-refinery.ares-hms.workers.dev | [/openapi.json](https://re-data-refinery.ares-hms.workers.dev/openapi.json) |
 | HMS Storefront Data | https://storefront-data-hms.ares-hms.workers.dev | [/openapi.json](https://storefront-data-hms.ares-hms.workers.dev/openapi.json) |
 
-## Connect (ready-to-copy configs)
-
-```json
-{ "mcpServers": { "hms-mcp": { "url": "https://hms-mcp.ares-hms.workers.dev/mcp" } } }
+## Connect (ready-to-copy configs) } }
 ```
 
 ## Tools (38 = 37 route tools + 1 meta)
@@ -85,7 +82,7 @@ The wrapper never holds funds or keys. Prices are set by the origin workers.
 
 ## Deployment
 
-Cloudflare Worker (plain JS, no build step): `npx wrangler deploy` in this directory. Uses Cloudflare **service bindings** to call the two origin workers on the same account (`re-data-refinery`, `storefront-data-hms`) — same-account `*.workers.dev` fetches are blocked (error 1042) without bindings.
+Cloudflare Worker (plain JS, no build step): `npx wrangler deploy` in this directory. Uses Cloudflare **service bindings** to call the four origin workers on the same account (`re-data-refinery`, `storefront-data-hms`) — same-account `*.workers.dev` fetches are blocked (error 1042) without bindings.
 
 Local verification:
 ```bash

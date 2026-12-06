@@ -582,19 +582,19 @@ export const TOOLS = [
     "origin": "https://storefront-data-hms.ares-hms.workers.dev",
     "method": "GET",
     "path": "/gta6-outliers",
-    "description": "HMS Storefront Data -- GTA6 money content outlier scan — scored YouTube outliers ranked by viral potential (title, source URL, views, channel, duration, score, suggested angle). Refreshed daily via outlier_scan.py using FREE routes (yt-dlp JSON, nitter.net RSS, YouTube RSS). For content-scout Price $None-None.",
-    "price": 0,
+    "description": "HMS Storefront Data -- GTA6 money-content outlier scan for faceless-video scouts and content-scout agents: scored YouTube outliers ranked by viral potential with title, channel, views, duration, score and a suggested content angle per row. 8 records in the current daily set, refreshed from YouTube data sources. Price $0.03.",
+    "price": 0.03,
     "price_qualifier": null,
     "params": {},
     "required": [],
     "pathparams": []
-  },
+},
   {
     "name": "sf_text_rewrite",
     "origin": "https://storefront-data-hms.ares-hms.workers.dev",
     "method": "GET",
     "path": "/text-rewrite",
-    "description": "HMS AI text utilities — rewrite/paraphrase input text via OpenRouter (cost ~$0.001–0.005 upstream). Accepts text up to 4K chars, returns rewritten version preserving meaning and tone. For content agents, SEO writers, and email-draft tools needing fast, cheap text transformation without per-seat Price $1.",
+    "description": "HMS AI text utilities — rewrite/paraphrase input text via OpenRouter (cost ~$0.001-0.005 upstream. Accepts text up to 4K chars, returns the rewritten version preserving meaning and tone for content agents, SEO writers and email-draft tools. Price $1.00 per call.",
     "price": 1,
     "price_qualifier": null,
     "params": {

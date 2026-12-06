@@ -1,7 +1,7 @@
 # Directory filing record — hms-mcp (2026-11-12, zero spend)
 
 ## 1. Official MCP Registry — DONE, verified live
-- Handle: `io.github.areshms/hms-mcp` v1.0.0 — status `active`, isLatest true
+- Handle: `io.github.areshms/hms-mcp` v1.4.0 — status `active`, isLatest true (v1.0.0 = historical row; republished 2026-12-05 with 4-origin server.json; desc trimmed to registry 100-char cap)
 - Readback: https://registry.modelcontextprotocol.io/v0.1/servers?search=io.github.areshms/hms-mcp
 - Remote: streamable-http https://hms-mcp.ares-hms.workers.dev/mcp
 - Published with mcp-publisher CLI using the gh CLI's existing GitHub auth (no browser OAuth, no cost).

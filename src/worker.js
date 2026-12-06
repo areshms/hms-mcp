@@ -1,4 +1,4 @@
-// hms-mcp — tokenless MCP (Streamable HTTP) wrapper over the two HMS x402 data origins:
+// hms-mcp — tokenless MCP (Streamable HTTP) wrapper over the four HMS x402 data origins:
 //   RE Data Refinery        https://re-data-refinery.ares-hms.workers.dev
 //   HMS Storefront Data     https://storefront-data-hms.ares-hms.workers.dev
 //
